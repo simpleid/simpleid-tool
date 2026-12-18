@@ -78,6 +78,7 @@ class PasswordCommand extends Command {
         if ($input->getArgument('password')) {
             $password = $input->getArgument('password');
         } elseif (!$input->getOption('no-interaction')) {
+            /** @var \Symfony\Component\Console\Helper\QuestionHelper $helper */
             $helper = $this->getHelper('question');
 
             $question = new Question('<question>Password:</question> ');

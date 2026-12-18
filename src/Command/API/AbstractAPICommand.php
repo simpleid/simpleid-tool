@@ -71,7 +71,7 @@ abstract class AbstractAPICommand extends Command {
         if (!file_exists($working_dir . '/index.php') || ($conf_file == null))
             throw new RuntimeException('Cannot find SimpleID index.php or config.php. Use -d to specify location of SimpleID\'s www directory.');
 
-        $config_hash = strtr(trim(base64_encode(hash_file('sha256', $working_dir . '/config.php', true)), '='), '+/', '-_');
+        $config_hash = strtr(trim(base64_encode(hash_file('sha256', $conf_file, true)), '='), '+/', '-_');
 
         // 3. Environment variables
         $env = [

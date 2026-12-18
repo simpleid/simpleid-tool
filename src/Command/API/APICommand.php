@@ -41,6 +41,7 @@ class APICommand extends AbstractAPICommand {
     }
 
     public function execute(InputInterface $input, OutputInterface $output) {
+        /** @var \Symfony\Component\Console\Helper\FormatterHelper $formatter */
         $formatter = $this->getHelper('formatter');
 
         $route = $input->getArgument('route');

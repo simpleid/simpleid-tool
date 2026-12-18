@@ -25,7 +25,6 @@ namespace SimpleIDTool\Command\Migration;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
@@ -146,7 +145,7 @@ return \$config;
 _END_FOOTER_;
 
         if ($input->getArgument('output')) {
-            file_put_contents($input->getArgument('output', $results));
+            file_put_contents($input->getArgument('output'), $results);
         } else {
             $output->writeln($results);
         }

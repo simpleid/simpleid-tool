@@ -21,10 +21,12 @@
 
 namespace SimpleIDTool\Command\Migration;
 
+use SimpleIDTool\Command\Standalone\PasswordCommand;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
@@ -152,7 +154,7 @@ _END_HEADER_;
         $results .= Yaml::dump($user, 2, 4);
 
         if ($input->getArgument('output')) {
-            file_put_contents($input->getArgument('output', $results));
+            file_put_contents($input->getArgument('output'), $results);
         } else {
             $output->writeln($results);
         }
